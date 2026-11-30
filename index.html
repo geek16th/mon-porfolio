@@ -508,17 +508,23 @@
         /* About Section */
         .about-content {
             display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
+            grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+            gap: clamp(2rem, 4vw, 4rem);
             align-items: center;
         }
 
         .about-image {
             position: relative;
+            width: 100%;
+            max-width: 440px;
+            justify-self: center;
         }
 
         .about-image img {
+            display: block;
             width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
             border-radius: 20px;
             box-shadow: var(--shadow);
         }
