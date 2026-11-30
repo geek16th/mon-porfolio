@@ -147,28 +147,28 @@ window.portfolioContent = {
             organization: "DGI-ESP — Technologies de l'Internet",
             description: "Infrastructure réseau multi-sites : OSPF, EIGRP, RIP, ACL et Wireshark sur GNS3.",
             period: "2025",
-            image: "assets/images/smart_techsa_1.png"
+            image: "assets/images/smart_techsa_1.webp"
         },
         {
             title: "SmartTech Connect",
             organization: "Plateforme de communication temps réel",
             description: "Messagerie, salons, gestion des utilisateurs et fonctionnalités d'appels vidéo.",
             period: "2025",
-            image: "assets/images/smart_connect_1.png"
+            image: "assets/images/smart_connect_1.webp"
         },
         {
             title: "Projet IAM",
             organization: "Infrastructure et gestion des identités",
             description: "Authentification et gestion centralisée des utilisateurs avec Linux, OpenLDAP, Kerberos, PAM et FreeIPA.",
             period: "2026",
-            image: "assets/images/iam_1.png"
+            image: "assets/images/iam_1.webp"
         },
         {
             title: "Projet IoT",
             organization: "Internet des Objets et réseaux",
             description: "Projet autour de la communication entre objets connectés et des réseaux IoT.",
             period: "2026",
-            image: "assets/images/iot_1.png"
+            image: "assets/images/iot_1.webp"
         },
         {
             title: "Projet de virtualisation réseau (SDN)",

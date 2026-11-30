@@ -6,8 +6,8 @@ Ce site présente mes projets, compétences et réalisations dans le domaine du 
 ---
 
 ## À propos de moi
-Je suis **Al Hassane Ba**, passionné par la cybersécurité et les reseaux.  
-Je suis actuellement etudiant en **Telecommunication et Reseaux a l'Ecole Superieure Polytechnique de DAKAR**.
+Je suis **Al Hassane Ba**, passionné par la cybersécurité et les réseaux.
+Je poursuis actuellement une formation d'ingénieur en informatique (DIC) à l'École supérieure polytechnique (ESP) de l'UCAD, à Dakar.
 
 ---
 

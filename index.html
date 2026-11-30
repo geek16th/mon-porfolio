@@ -7,13 +7,17 @@
     <meta name="description" content="Portfolio d'Al Hassane Ba, étudiant ingénieur en informatique spécialisé en réseaux, cloud, DevOps, IoT et cybersécurité.">
     <meta name="author" content="Al Hassane Ba">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Al Hassane Ba — Portfolio">
     <meta property="og:url" content="https://alhassaneba.live/">
     <meta property="og:title" content="Al Hassane Ba — Portfolio informatique">
     <meta property="og:description" content="Découvrez les projets, compétences, certifications et expériences d'Al Hassane Ba.">
     <meta property="og:image" content="https://alhassaneba.live/assets/images/image_professionnelle.jpg">
+    <meta property="og:image:alt" content="Portrait professionnel d'Al Hassane Ba">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Al Hassane Ba — Portfolio informatique">
     <meta name="twitter:description" content="Réseaux, cloud, DevOps, IoT et cybersécurité.">
+    <meta name="twitter:image" content="https://alhassaneba.live/assets/images/image_professionnelle.jpg">
     <link rel="canonical" href="https://alhassaneba.live/">
     <script type="application/ld+json">
     {
@@ -270,6 +274,14 @@
         .menu-toggle {
             display: none;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
             cursor: pointer;
         }
 
@@ -352,7 +364,7 @@
         }
         /* Focus-visible for keyboard users */
         :focus { outline: none; }
-        :focus-visible { outline: 3px solid rgba(124,92,255,0.18); outline-offset: 3px; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
         .carousel-hint { text-align:center; color:var(--text-secondary); margin-top:12px; }
 
         .hero::before {
@@ -1233,7 +1245,7 @@
         .widget-footer { margin-top: 10px; color: var(--text-secondary); font-size: 12px; }
 
         /* Timeline styles */
-        .timeline-controls { display:flex; gap:10px; justify-content:center; margin-bottom:18px; }
+        .timeline-controls { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:18px; }
         .filter-btn { background: transparent; border: 1px solid rgba(255,255,255,0.06); color: var(--text-primary); padding:8px 12px; border-radius:10px; cursor:pointer; }
         .filter-btn.active { background: var(--accent); color: var(--bg-primary); border-color: transparent; }
 
@@ -1261,8 +1273,9 @@
         .timeline-item.hidden { display:none !important; }
 
         @media (max-width: 720px) {
-            .timeline-item { grid-template-columns: 32px 1fr 60px; }
-            .timeline-year { font-size: 0.9rem; }
+            .timeline-item { grid-template-columns: 32px minmax(0, 1fr); }
+            .timeline-body { min-width: 0; }
+            .timeline-year { grid-column: 2; font-size: 0.9rem; }
         }
 
         @media (max-width: 880px) {
@@ -1283,7 +1296,7 @@
         .fancy-resume-btn { position: absolute; bottom: 16px; right: 16px; display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; border:none; cursor:pointer; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color: white; box-shadow: 0 8px 20px rgba(118,75,162,0.18); transition: transform 0.16s ease, box-shadow 0.16s ease; font-weight: 600; z-index: 10; }
         .fancy-resume-btn .btn-icon { width:18px; height:18px; fill: rgba(255,255,255,0.95); }
         .fancy-resume-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(118,75,162,0.22); }
-        .fancy-resume-btn:focus { outline: 3px solid rgba(102,126,234,0.18); outline-offset: 3px; }
+        .fancy-resume-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
         /* Modal content animation */
         .modal .modal-content { transform: scale(0.98); opacity: 0; transition: transform 180ms ease, opacity 180ms ease; }
@@ -1295,6 +1308,8 @@
             align-items: center;
             justify-content: center;
             position:relative;
+            height: auto;
+            min-height: 100vh;
             padding: 2.5rem 1rem;
             background: radial-gradient(1200px 400px at 10% 80%, rgba(102,126,234,0.06), transparent),
                         radial-gradient(800px 300px at 90% 20%, rgba(118,75,162,0.06), transparent),
@@ -1303,15 +1318,12 @@
 
         .hero-content { max-width: 980px; padding: 2rem; text-align: center; }
 
-        .hero-image { width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 1.6rem; overflow: hidden; border: 3px solid rgba(255,255,255,0.06); background: linear-gradient(90deg,var(--accent), #7a6cff); }
+        .hero-image { width: 160px; aspect-ratio: 772 / 983; height: auto; border-radius: 18px; margin: 0 auto 1.6rem; overflow: hidden; border: 3px solid rgba(255,255,255,0.06); background: linear-gradient(90deg,var(--accent), #7a6cff); }
         .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .hero h1 { font-size: 3rem; line-height: 1.05; margin-bottom: 0.6rem; }
-        .hero-subtitle { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 1.2rem; }
+        .hero-subtitle { color: var(--text-secondary); font-size: 1.05rem; text-align: center; margin-bottom: 1.2rem; }
         .hero-kicker { color: var(--text); font-size:1.2rem; font-weight:700; margin:0 0 0.35rem; }
-        .hero-subtitle .typed-cursor { display: inline-block; width: 1ch; background: var(--accent); margin-left: 6px; height: 1.1rem; vertical-align: middle; animation: blink 1s steps(1) infinite; }
-
-        @keyframes blink { 50% { opacity: 0; } }
 
         .hero-ctas { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top: 8px; }
         .hero-ctas .cta-button { min-width: 180px; }
@@ -1322,7 +1334,7 @@
         /* smaller screens */
         @media (max-width: 680px) {
             .hero h1 { font-size: 2.2rem; }
-            .hero-image { width: 140px; height: 140px; }
+            .hero-image { width: 140px; }
             .hero-subtitle { font-size: 0.98rem; }
             .hero-ctas .cta-button { min-width: 140px; padding: 10px 12px; }
             .hero-stats { grid-template-columns:1fr; gap:0; }
@@ -1339,7 +1351,7 @@
         .hero-cred { display:flex; gap:10px; justify-content:center; margin-top:14px; align-items:center; flex-wrap:wrap; }
         .cred-badge { display:inline-flex; gap:8px; align-items:center; background: rgba(255,255,255,0.03); padding:6px 10px; border-radius:999px; color:var(--text-secondary); font-size:0.88rem; border:1px solid rgba(255,255,255,0.02); }
         .cred-badge svg { width:18px; height:18px; opacity:0.95; }
-        .cred-badge:focus-visible { outline: 3px solid rgba(124,92,255,0.18); outline-offset: 3px; }
+        .cred-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
         .hero-stats { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; max-width:680px; margin:22px auto 0; }
         .hero-stat { padding:12px 10px; border-top:1px solid rgba(255,255,255,0.12); }
         .hero-stat strong { display:block; color:var(--text); font-size:1.15rem; }
@@ -1361,10 +1373,6 @@
         }
 
         .hero-divider svg { display:block; width:100%; height:60px; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .typed-cursor { animation: none !important; }
-        }
 
         /* hero controls */
         .hero-controls { display:flex; gap:8px; justify-content:center; margin-top:10px; }
@@ -1486,11 +1494,11 @@
                 <li><a href="#projects" class="nav-link">Projets</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
         </div>
     </nav>
 
@@ -1498,11 +1506,11 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <div class="hero-image">
-                <img src="assets/images/image_professionnelle.jpg" alt="Portrait professionnel d'Al Hassane Ba, étudiant en DIC Informatique à l'ESP, souriant et confiant" />
+                <img src="assets/images/image_professionnelle.jpg" alt="Portrait professionnel d'Al Hassane Ba, étudiant en DIC Informatique à l'ESP, souriant et confiant" fetchpriority="high" decoding="async" />
             </div>
             <h1>Al Hassane Ba</h1>
             <p class="hero-kicker">Étudiant ingénieur en informatique</p>
-            <p class="hero-subtitle"><span class="typed-text" aria-live="polite"></span><span class="typed-cursor" aria-hidden="true"></span></p>
+            <p class="hero-subtitle"><span class="typed-text" aria-live="polite"></span></p>
 
             <div class="hero-ctas" role="toolbar" aria-label="Actions principales">
                 <a href="#projects" class="cta-button" aria-label="Voir mes projets">Découvrez mes projets</a>
@@ -1829,7 +1837,7 @@
             <h2 class="section-title fade-in">À propos de moi</h2>
             <div class="about-content fade-in">
                 <div class="about-image">
-                    <img src="assets/images/personnalite1.jpg" alt="Créer, sécuriser et innover : transformer chaque idée en réalité numérique." />
+                    <img src="assets/images/personnalite1.jpg" alt="Créer, sécuriser et innover : transformer chaque idée en réalité numérique." loading="lazy" decoding="async" />
                                                                                                                                                         
                     <button id="quickResumeBtn" class="cta-button-about fancy-resume-btn" aria-haspopup="dialog">
                         <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-icon"><path d="M12 2L3 7v6c0 5 3 9 9 9s9-4 9-9V7l-9-5zm0 2.18L18.6 7 12 10.82 5.4 7 12 4.18zM11 12h2v6h-2v-6z"/></svg>
@@ -1913,7 +1921,7 @@
 
                 <div class="project-card" data-project-category="network" onclick="openProjectModal('reseauMPLS')">
                     <div class="project-image">
-                        <img src="assets/images/projetmpls.png" alt="Réseau MPLS" />
+                        <img src="assets/images/projetmpls.webp" alt="Réseau MPLS" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="assets/documents/rapport_mpls_final.pdf" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Voir le projet</a>
@@ -1935,7 +1943,7 @@
 
                 <div class="project-card" data-project-category="network" onclick="openProjectModal('smartech')">
                     <div class="project-image">
-                        <img src="assets/images/smart_techsa_1.png" alt="SmartTech SA — Infrastructure réseau multi-sites" />
+                        <img src="assets/images/smart_techsa_1.webp" alt="SmartTech SA — Infrastructure réseau multi-sites" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="assets/documents/rapport_technique_smartech.pdf" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Voir le projet</a>
@@ -1958,7 +1966,7 @@
 
                 <div class="project-card" data-project-category="development" onclick="openProjectModal('smartconnect')">
                     <div class="project-image">
-                        <img src="assets/images/smart_connect_1.png" alt="SmartTech Connect — Plateforme de communication temps réel" />
+                        <img src="assets/images/smart_connect_1.webp" alt="SmartTech Connect — Plateforme de communication temps réel" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="assets/documents/rapport_smartechconnect_AlHassaneBA.pdf" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Voir le projet</a>
@@ -1982,7 +1990,7 @@
                 <!-- Projet IAM -->
                 <div class="project-card" data-project-category="security" onclick="openProjectModal('projetIAM')">
                     <div class="project-image">
-                        <img src="assets/images/iam_1.png" alt="Projet IAM — gestion centralisée des identités" />
+                        <img src="assets/images/iam_1.webp" alt="Projet IAM — gestion centralisée des identités" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('projetIAM');">Voir le projet</a>
@@ -2005,7 +2013,7 @@
                 <!-- Projet IoT -->
                 <div class="project-card" data-project-category="iot" onclick="openProjectModal('projetIoT')">
                     <div class="project-image">
-                        <img src="assets/images/iot_1.png" alt="Projet IoT — objets connectés et réseaux" />
+                        <img src="assets/images/iot_1.webp" alt="Projet IoT — objets connectés et réseaux" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('projetIoT');">Voir le projet</a>
@@ -2026,7 +2034,7 @@
                 <!-- Projet SDN -->
                 <div class="project-card" data-project-category="network" onclick="openProjectModal('projetSDN')">
                     <div class="project-image">
-                        <img src="assets/images/projetsdn.jpg" alt="Projet SDN" />
+                        <img src="assets/images/projetsdn.jpg" alt="Projet SDN" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('projetSDN');">Voir le projet</a>
@@ -2047,7 +2055,7 @@
                 <!-- Projet Téléphonie IP -->
                 <div class="project-card" data-project-category="network" onclick="openProjectModal('telephonieIP')">
                     <div class="project-image">
-                        <img src="assets/images/telephonieIP.jpg" alt="Projet Téléphonie IP" />
+                        <img src="assets/images/telephonieIP.webp" alt="Projet Téléphonie IP" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="https://drive.google.com/drive/folders/1A4NjQvUFdjSbRbrGC_DJ-1q0D22OAh0w?usp=drive_link" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Voir le projet</a>
@@ -2068,7 +2076,7 @@
                 <!-- Portfolio -->
                 <div class="project-card" data-project-category="development" onclick="openProjectModal('portfolio')">
                     <div class="project-image">
-                        <img src="assets/images/portfolio1.PNG" alt="Portfolio créatif" />
+                        <img src="assets/images/portfolio1.webp" alt="Portfolio créatif" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('portfolio');">Voir le projet</a>
@@ -2090,7 +2098,7 @@
                 <!-- Projet Cisco/Huawei -->
                 <div class="project-card" data-project-category="network" onclick="openProjectModal('ciscoHuawei')">
                     <div class="project-image">
-                        <img src="assets/images/proejt_vacc1.jpg" alt="Cisco Huawei" />
+                        <img src="assets/images/proejt_vacc1.webp" alt="Cisco Huawei" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('ciscoHuawei');">Voir le projet</a>
@@ -2111,7 +2119,7 @@
                 <!-- Projet Surveillance Réseau -->
                 <div class="project-card" data-project-category="security" onclick="openProjectModal('surveillanceReseau')">
                     <div class="project-image">
-                        <img src="assets/images/sas1.jpg" alt="Surveillance réseau" />
+                        <img src="assets/images/sas1.webp" alt="Surveillance réseau" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="#" class="project-link" onclick="event.preventDefault(); event.stopPropagation(); openProjectModal('surveillanceReseau');">Voir le projet</a>
@@ -2134,7 +2142,7 @@
                 <!-- AgroBridge -->
                 <div class="project-card" data-project-category="development" onclick="openProjectModal('agrobridge')">
                     <div class="project-image">
-                        <img src="assets/images/AgroBridge.png" alt="AgroBridge" />
+                        <img src="assets/images/AgroBridge.webp" alt="AgroBridge" loading="lazy" decoding="async" />
                         <div class="project-overlay">
                             <div class="project-links">
                                 <a href="assets/documents/AgroBridge_Rapport_Final.pdf" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">Voir le projet</a>
@@ -2165,7 +2173,6 @@
         <div class="section-content">
             <h2 class="section-title fade-in">Mes activités</h2>
 
-            <!-- Full-width carousel -->
             <div class="hero-carousel fade-in" id="heroCarousel">
                 <div class="carousel-track">
                     <div class="carousel-slide" data-caption="Distribution de Ndogou - HSU">
@@ -2360,19 +2367,20 @@
                 <button id="widgetContactBtn">📩 Contact</button>
             </div>
 
-            <div class="widget-body" id="chatBody">
+            <div class="widget-body" id="chatBody" role="log" aria-live="polite" aria-relevant="additions">
                 <div class="message bot">
                     👋 Salut ! Utilise les boutons ci-dessus ou écris-moi.
                 </div>
             </div>
 
             <div class="widget-input">
-                <input type="text" id="chatInput" placeholder="Écris un message..." />
-                <button id="sendMsg">➤</button>
+                <label for="chatInput" class="sr-only">Écrire un message à l’assistant</label>
+                <input type="text" id="chatInput" placeholder="Écris un message..." enterkeyhint="send" />
+                <button type="button" id="sendMsg" aria-label="Envoyer le message">➤</button>
             </div>
         </div>
 
-        <button id="widgetToggle" aria-label="Ouvrir l'assistant">💬</button>
+        <button id="widgetToggle" type="button" aria-label="Ouvrir l'assistant" aria-controls="widgetPanel" aria-expanded="false">💬</button>
     </div>
 
 
@@ -2384,7 +2392,7 @@
                 <div class="modal-image-wrap">
                     <!-- project-level prev/next (projects) -->
                     <button class="modal-nav prev" id="modalPrev" aria-label="Précédent">‹</button>
-                    <img id="modalImage" class="modal-image" src="" alt="" loading="lazy" aria-hidden="true"/>
+                    <img id="modalImage" class="modal-image" alt="" loading="lazy" decoding="async" aria-hidden="true"/>
                     <!-- image-level navigation (within project) -->
                     <button class="image-nav prev" id="modalImgPrev" aria-label="Image précédente">◂</button>
                     <button class="image-nav next" id="modalImgNext" aria-label="Image suivante">▸</button>
@@ -2399,15 +2407,13 @@
         </div>
     </div>
     <script src="assets/js/content.js"></script>
-    <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
+    <script src="assets/email.min.js"></script>
    <script>
-     // Initialize EmailJS after the CDN script (public key must be a string)
+     // Initialize EmailJS after the local SDK script.
      if (window.emailjs && typeof emailjs.init === 'function') {
        emailjs.init('YsLDkqd-8cd0oo9_7');
      } else {
-       console.warn('EmailJS SDK non chargé — vérifiez la connexion CDN.');
+       console.warn('EmailJS SDK non chargé — vérifiez que assets/email.min.js est accessible.');
      }
      </script>
      <!-- Script pour le bouton Haut de page -->
@@ -2530,7 +2536,6 @@
     (function(){
         // Typing effect for hero subtitle — lightweight, no external deps
         const phrases = [
-            'Étudiant Ingénieur en Informatique',
             'Réseaux • Cloud • DevOps • IA',
             'Passionné par les réseaux et la cybersécurité',
             'Linux • Réseaux • Python • MySQL',
@@ -2594,7 +2599,7 @@
         function playOnce(){ typingState.stopAfterOne = true; }
 
         document.addEventListener('DOMContentLoaded', function(){
-            const subtitle = document.querySelector('.hero p');
+            const subtitle = document.querySelector('.hero-subtitle');
             if (subtitle) {
                 // create a span to host typed text
                 const typed = document.createElement('span');
@@ -2602,7 +2607,6 @@
                 typed.className = 'typed-text';
                 subtitle.textContent = '';
                 subtitle.appendChild(typed);
-                const cursor = document.createElement('span'); cursor.className = 'typed-cursor'; subtitle.appendChild(cursor);
                 // Helper to determine reduced motion (user override via localStorage takes precedence)
                 function userPrefersReducedMotion(){
                     try{
@@ -2617,11 +2621,9 @@
                     const motionBtn = document.getElementById('motionToggle');
                     if (motionBtn) motionBtn.setAttribute('aria-pressed', reduced ? 'true' : 'false');
                     if (reduced) {
-                        // static first phrase and hide cursor
+                        // Show a static phrase when reduced motion is enabled.
                         typed.textContent = phrases[0];
-                        cursor.style.display = 'none';
                     } else {
-                        cursor.style.display = '';
                         // start typing loop if not already running
                         startTyping(typed);
                     }
@@ -2657,8 +2659,8 @@
                         try{ localStorage.setItem('hp_reduce_motion', next.toString()); }catch(e){}
                         this.setAttribute('aria-pressed', next.toString());
                         // apply immediately
-                        if (next){ typed.textContent = phrases[0]; cursor.style.display = 'none'; pauseTyping(); }
-                        else { cursor.style.display = ''; typingState.stopAfterOne = false; resumeTyping(); startTyping(typed); }
+                        if (next){ typed.textContent = phrases[0]; pauseTyping(); }
+                        else { typingState.stopAfterOne = false; resumeTyping(); startTyping(typed); }
                     });
                 }
 
@@ -2750,7 +2752,7 @@
             <div class="lightbox-content">
                 <button class="lightbox-close" aria-label="Fermer">✕</button>
                 <button class="lightbox-prev" aria-label="Précédent">‹</button>
-                <img class="lightbox-img" src="" alt="" />
+                <img class="lightbox-img" alt="" loading="lazy" decoding="async" />
                 <button class="lightbox-next" aria-label="Suivant">›</button>
             </div>`;
         document.body.appendChild(lightbox);
@@ -2819,7 +2821,18 @@
         const navLinks = document.getElementById('navLinks');
 
         menuToggle.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
+            const isOpen = navLinks.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Ouvrir le menu de navigation');
+                menuToggle.focus();
+            }
         });
 
         // Smooth scrolling for navigation links
@@ -2836,6 +2849,8 @@
 
                     // Close mobile menu
                     navLinks.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.setAttribute('aria-label', 'Ouvrir le menu de navigation');
 
                     // Update active nav link
                     document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -2906,20 +2921,6 @@
                 behavior: 'smooth'
             });
         });
-        document.addEventListener("DOMContentLoaded", function() {
-            const aboutBtn = document.getElementById("aboutBtn");
-            const section = document.getElementById("aboutMeSection");
-
-            aboutBtn.addEventListener("click", function() {
-                section.classList.toggle("hidden");
-
-                if (!section.classList.contains("hidden")) {
-                    section.scrollIntoView({ behavior: "smooth" });
-                }
-            });
-        });
-
-
         // Enhanced contact form validation + submission with spinner & toast
         (function(){
             const form = document.getElementById('contactForm');
@@ -2971,19 +2972,16 @@
                 submitBtn.disabled = true;
 
                 // Map fields to the template variables expected by EmailJS
-                const templateParams = { title: subject, name: name, email: email, message: message };
+                const templateParams = { title: subject, subject: subject, name: name, email: email, message: message };
 
-                // Try to send via EmailJS; if it fails or EmailJS isn't available, simulate send
+                // Send via EmailJS and report a failure if the SDK is unavailable.
                 (async function(){
                     try {
-                        if (window.emailjs && typeof emailjs.send === 'function') {
-                            // Correct service ID for your account
-                            const res = await emailjs.send('service_u5fxspt', 'template_btjgjna', templateParams);
-                            console.log('EmailJS send success', res);
-                        } else {
-                            // simulate network latency when SDK not available
-                            await new Promise(r => setTimeout(r, 700));
+                        if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+                            throw new Error('Le service d’envoi EmailJS n’est pas chargé.');
                         }
+                        const res = await window.emailjs.send('service_u5fxspt', 'template_btjgjna', templateParams);
+                        console.log('EmailJS send success', res);
                         showToast('Message envoyé — je vous répondrai bientôt.');
                         form.reset();
                     } catch (err) {
@@ -2991,6 +2989,7 @@
                         let msg = 'Erreur lors de l\'envoi. Vérifiez service/template/clés et champs requis.';
                         if (err && err.status) msg += ` (status ${err.status})`;
                         if (err && err.text) msg += ` — ${err.text}`;
+                        else if (err && err.message) msg += ` — ${err.message}`;
                         feedback.textContent = msg;
                         feedback.classList.add('error');
                         showToast('Erreur d\'envoi — voir la console et l\'onglet Réseau pour la réponse serveur.');
@@ -3013,35 +3012,35 @@
             reseauMPLS: {
                 title: "Réseau MPLS",
                 description: "Mise en place d’un réseau MPLS avec configuration des routeurs (PE, P, CE), utilisation de LDP et simulation de VPN.",
-                images: ["assets/images/projetmpls.png"],
+                images: ["assets/images/projetmpls.webp"],
                 features: ["Configuration des routeurs PE, P et CE","Mise en oeuvre de LDP","Simulation de VPN MPLS","Validation de la connectivité de bout en bout"],
                 technologies: ["MPLS", "LDP", "VPN", "PE/P/CE", "Cisco IOS"]
             },
             smartech: {
                 title: "SmartTech SA",
                 description: "Conception et déploiement d'un réseau multi-sites avec OSPF multi-zones, EIGRP AS100, RIP v2, redistribution bidirectionnelle, ACL de sécurité et captures Wireshark annotées.",
-                images: ["assets/images/smart_techsa_1.png", "assets/images/smart_techsa_2.png"],
+                images: ["assets/images/smart_techsa_1.webp", "assets/images/smart_techsa_2.webp"],
                 features: ["Architecture multi-sites complète","Routage dynamique OSPF, EIGRP et RIP","Redistribution bidirectionnelle des routes","Mise en place d'ACL de sécurité","Analyse et validation avec Wireshark"],
                 technologies: ["GNS3", "Cisco IOS", "OSPF", "EIGRP", "RIP", "ACL", "Wireshark"]
             },
             smartconnect: {
                 title: "SmartTech Connect",
                 description: "Plateforme de communication temps réel avec messagerie, salons, gestion des utilisateurs et fonctionnalités d'appels vidéo.",
-                images: ["assets/images/smart_connect_1.png", "assets/images/smart_connect_2.png"],
+                images: ["assets/images/smart_connect_1.webp", "assets/images/smart_connect_2.webp"],
                 features: ["Messagerie en temps réel","Création et gestion de salons","Gestion des utilisateurs","Fonctionnalités d'appels vidéo"],
                 technologies: ["Node.js", "Express", "Socket.IO", "Base de données", "WebRTC"]
             },
             projetIAM: {
                 title: "Projet IAM",
                 description: "Projet d'infrastructure et de gestion des identités pour mettre en place une authentification et une gestion centralisée des utilisateurs.",
-                images: ["assets/images/iam_1.png"],
+                images: ["assets/images/iam_1.webp"],
                 features: ["Authentification centralisée","Gestion des identités et des utilisateurs","Intégration des services d'annuaire et d'authentification"],
                 technologies: ["Linux", "OpenLDAP", "Kerberos", "PAM", "FreeIPA"]
             },
             projetIoT: {
                 title: "Projet IoT",
                 description: "Projet autour de l'Internet des Objets, des réseaux et de la communication entre objets connectés.",
-                images: ["assets/images/iot_1.png", "assets/images/iot_2.png"],
+                images: ["assets/images/iot_1.webp", "assets/images/iot_2.webp"],
                 features: ["Communication entre objets connectés","Réseaux IoT","Internet des Objets"],
                 technologies: ["IoT", "Réseaux", "Objets connectés"]
             },
@@ -3055,35 +3054,35 @@
             telephonieIP: {
                 title: "Réseau de téléphonie IP avec Asterisk",
                 description: "Création d’un réseau de téléphonie IP au sein de l’ESP avec Asterisk.",
-                images: ["assets/images/telephonieIP.jpg", "assets/images/telephonieIP_1.jpg"],
+                images: ["assets/images/telephonieIP.webp", "assets/images/telephonieIP_1.webp"],
                 features: ["Configuration du serveur Asterisk","Mise en place des VLANs","Communication inter-départements"],
                 technologies: ["Linux", "Asterisk", "VoIP", "VLAN"]
             },
             ciscoHuawei: {
                 title: "Configuration Cisco & Huawei",
                 description: "Configuration de routeurs et switchs pour un serveur DHCP et routage IP.",
-                images: ["assets/images/proejt_vacc1.jpg"],
+                images: ["assets/images/proejt_vacc1.webp"],
                 features: ["Configuration de base","Mise en place du DHCP","Tests de connectivité"],
                 technologies: ["Cisco", "Huawei", "DHCP", "Protocole IP"]
             },
             surveillanceReseau: {
                 title: "Système de surveillance réseau",
                 description: "Interface web pour surveiller la bande passante, les hôtes et générer des alertes.",
-                images: ["assets/images/sas1.jpg"],
+                images: ["assets/images/sas1.webp"],
                 features: ["Visualisation en temps réel","Tableaux de bord interactifs","Alertes automatiques"],
                 technologies: ["Python", "MySQL", "Frontend", "Backend", "Web Interface"]
             },
             portfolio: {
                 title: "Portfolio Créatif",
                 description: "Site portfolio avec animations CSS avancées et optimisation SEO.",
-                images: ["assets/images/portfolio1.PNG"],
+                images: ["assets/images/portfolio1.webp"],
                 features: ["Animations CSS avancées","Design responsive","Optimisation SEO"],
                 technologies: ["HTML5", "CSS3", "JavaScript", "Vscode", "GitHub"]
             },
             agrobridge: {
                 title: "AgroBridge",
                 description: "AgroBridge répond à un besoin réel, urgent et mesurable du marché agricole sénégalais. Le projet démontre la faisabilité technique et économique d'une plateforme numérique capable de transformer profondément les circuits de commercialisation agricole au Sénégal.",
-                images: ["assets/images/AgroBridge.png"],
+                images: ["assets/images/AgroBridge.webp"],
                 features: ["Plateforme de com-mercialisation agricole","Transformation des circuits de vente","Solution technique et économique éprouvée","Adresse un besoin réel du marché"],
                 technologies: ["Mobile", "Web", "Agriculture", "Commerce", "E-commerce", "Sénégal"]
             }
@@ -3104,6 +3103,12 @@
             let currentImageIndex = 0; // image index within project
             let lastFocused = null;
 
+            function getModalFocusableElements() {
+                return Array.from(modal.querySelectorAll(
+                    'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )).filter(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
+            }
+
             function renderImageForProject(p, imgIdx){
                 const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
                 const src = imgs[imgIdx] || '';
@@ -3112,7 +3117,7 @@
                     modalImage.alt = p.title || '';
                     modalImage.setAttribute('aria-hidden','false');
                 } else {
-                    modalImage.src = '';
+                    modalImage.removeAttribute('src');
                     modalImage.alt = '';
                     modalImage.setAttribute('aria-hidden','true');
                 }
@@ -3126,6 +3131,7 @@
                     const t = document.createElement('img');
                     t.src = s;
                     t.loading = 'lazy';
+                    t.decoding = 'async';
                     t.className = 'modal-thumb' + (i===activeIdx? ' active':'');
                     t.alt = p.title ? (p.title + ' — miniature ' + (i+1)) : '';
                     t.addEventListener('click', ()=>{
@@ -3172,8 +3178,7 @@
                 modal.classList.add('modal-open');
                 modal.setAttribute('aria-hidden','false');
                 lastFocused = document.activeElement;
-                // trap focus
-                const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                const focusable = getModalFocusableElements();
                 if (focusable && focusable.length) focusable[0].focus();
                 document.body.style.overflow = 'hidden';
             }
@@ -3224,6 +3229,23 @@
             // keyboard nav inside modal: project nav (Left/Right) and image nav (Shift+Left/Right)
             document.addEventListener('keydown', function(e){
                 if (modal.getAttribute('aria-hidden') === 'false'){
+                    if (e.key === 'Tab') {
+                        const focusable = getModalFocusableElements();
+                        if (!focusable.length) {
+                            e.preventDefault();
+                            return;
+                        }
+                        const first = focusable[0];
+                        const last = focusable[focusable.length - 1];
+                        if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+                            e.preventDefault();
+                            last.focus();
+                        } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+                            e.preventDefault();
+                            first.focus();
+                        }
+                        return;
+                    }
                     if (e.key === 'Escape') close();
                     if (e.key === 'ArrowRight' && !e.shiftKey) showNext();
                     if (e.key === 'ArrowLeft' && !e.shiftKey) showPrev();
@@ -3256,17 +3278,6 @@
                     link.classList.add('active');
                 }
             });
-        });
-
-        // Parallax effect for hero section
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const hero = document.querySelector('.hero');
-            const rate = scrolled * -0.5;
-            
-            if (hero) {
-                hero.style.transform = `translate3d(0, ${rate}px, 0)`;
-            }
         });
 
         // Add hover effects to project cards
@@ -3311,22 +3322,6 @@
             skill.classList.add('fade-in');
         });
 
-        // Performance optimization: Lazy load images
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        img.classList.add('loaded');
-                        observer.unobserve(img);
-                    }
-                });
-            });
-
-            document.querySelectorAll('img').forEach(img => {
-                imageObserver.observe(img);
-            });  
-        }
             // Interactive widget functionality
         document.addEventListener("DOMContentLoaded", () => {
             const toggleBtn = document.getElementById("widgetToggle");
@@ -3341,12 +3336,22 @@
 
             const resumeModal = document.getElementById("quickResumeModal");
 
-            // Toggle widget
+            function setWidgetOpen(open) {
+                panel.setAttribute("aria-hidden", String(!open));
+                toggleBtn.setAttribute("aria-expanded", String(open));
+                toggleBtn.setAttribute("aria-label", open ? "Fermer l'assistant" : "Ouvrir l'assistant");
+                if (open) input.focus();
+            }
+
             toggleBtn.addEventListener("click", () => {
-                panel.setAttribute(
-                    "aria-hidden",
-                    panel.getAttribute("aria-hidden") === "true" ? "false" : "true"
-                );
+                setWidgetOpen(panel.getAttribute("aria-hidden") === "true");
+            });
+
+            panel.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    setWidgetOpen(false);
+                    toggleBtn.focus();
+                }
             });
 
             // Clock
@@ -3365,11 +3370,29 @@
                 chatBody.scrollTop = chatBody.scrollHeight;
             }
 
-            function botReply(msg) {
-                msg = msg.toLowerCase();
-                if (msg.includes("cv") || msg.includes("résumé")) return "📄 Clique sur le bouton Résumé au-dessus.";
-                if (msg.includes("contact")) return "📩 Clique sur Contact pour m’écrire.";
-                return "🤖 Je suis là pour t’aider.";
+            function botReply(message) {
+                const text = message.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                if (/^(salut|bonjour|bonsoir|hello|coucou)\b/.test(text)) {
+                    return "👋 Bonjour ! Je peux te renseigner sur le parcours, les compétences, les projets, les certifications ou le contact.";
+                }
+                if (/\b(cv|resume)\b/.test(text)) return "📄 Clique sur le bouton Résumé pour consulter le parcours ou télécharger le CV.";
+                if (/\b(contact|email|courriel|ecrire)\b/.test(text)) return "📩 Clique sur le bouton Contact pour accéder au formulaire et aux coordonnées.";
+                if (/\b(competence|competences|technologie|technologies|savoir faire)\b/.test(text)) {
+                    return "🧰 Les compétences clés incluent le routage et la commutation, MPLS/LDP/VPN, la virtualisation, Asterisk, Python, MySQL et la sécurité réseau.";
+                }
+                if (/\b(projet|projets|realisation|realisations)\b/.test(text)) {
+                    return "💡 Parmi les projets présentés : AgroBridge, un réseau MPLS, une infrastructure multi-sites, SmartConnect, un projet IoT et un projet IAM.";
+                }
+                if (/\b(etude|etudes|formation|formations|diplome|parcours|dic|dut)\b/.test(text)) {
+                    return "🎓 Al Hassane suit un DIC Informatique à l'ESP/UCAD (2026–2029), après un DUT Réseaux et Télécommunications à l'ESP (2024–2026).";
+                }
+                if (/\b(certification|certifications|certificat|certificats|ccna|hcia|cisco|huawei)\b/.test(text)) {
+                    return "🏅 Le parcours présente notamment HCIA-Datacom (Huawei), CCNA 1 et le certificat d'Analyste Junior en Cybersécurité (Cisco).";
+                }
+                if (/\b(langue|langues|anglais|francais)\b/.test(text)) {
+                    return "🌍 Les langues sont indiquées dans le Résumé rapide. Clique sur le bouton Résumé pour les consulter.";
+                }
+                return "🤖 Je peux t'aider à trouver des informations sur le parcours, les compétences, les projets, les certifications, le CV ou le contact.";
             }
 
             function sendMessage() {
@@ -3395,7 +3418,7 @@
 
             // Résumé rapide
             resumeBtn.addEventListener("click", () => {
-                panel.setAttribute("aria-hidden", "true");
+                setWidgetOpen(false);
                 resumeModal.style.display = "flex";
                 resumeModal.setAttribute("aria-hidden", "false");
                 document.body.style.overflow = "hidden";
@@ -3403,7 +3426,7 @@
 
             // Contact
             contactBtn.addEventListener("click", () => {
-                panel.setAttribute("aria-hidden", "true");
+                setWidgetOpen(false);
                 window.location.href = "#contact";
             });
         });
