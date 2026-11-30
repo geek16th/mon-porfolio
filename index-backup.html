@@ -2211,12 +2211,10 @@
             </div>
         </div>
     </div>
-    <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
+    <script src="assets/email.min.js"></script>
     <script src="assets/js/chatbot-improved.js"></script>
    <script>
-     // Initialize EmailJS after the CDN script (public key must be a string)
+     // Initialize EmailJS after the local SDK script.
      if (window.emailjs && typeof emailjs.init === 'function') {
        emailjs.init('YsLDkqd-8cd0oo9_7');
      } else {
@@ -2741,20 +2739,6 @@
                 behavior: 'smooth'
             });
         });
-        document.addEventListener("DOMContentLoaded", function() {
-            const aboutBtn = document.getElementById("aboutBtn");
-            const section = document.getElementById("aboutMeSection");
-
-            aboutBtn.addEventListener("click", function() {
-                section.classList.toggle("hidden");
-
-                if (!section.classList.contains("hidden")) {
-                    section.scrollIntoView({ behavior: "smooth" });
-                }
-            });
-        });
-
-
         // Enhanced contact form validation + submission with spinner & toast
         (function(){
             const form = document.getElementById('contactForm');
